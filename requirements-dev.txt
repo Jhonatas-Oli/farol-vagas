@@ -1,0 +1,4 @@
+# Ferramentas de teste (não são necessárias para rodar o pipeline)
+-r requirements.txt
+pytest>=8.0.0
+responses>=0.25.0

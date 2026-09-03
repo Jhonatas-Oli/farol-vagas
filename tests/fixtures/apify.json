@@ -1,0 +1,19 @@
+[
+  {
+    "id": "3901234567",
+    "title": "Pessoa Desenvolvedora Backend Sênior",
+    "companyName": "ACME Digital",
+    "location": "São Paulo, Brazil (Remote)",
+    "description": "Buscamos pessoa desenvolvedora backend com Python e foco em performance. Voce vai atuar com APIs e banco de dados, alem de cuidar da qualidade do codigo em producao.",
+    "jobUrl": "https://www.linkedin.com/jobs/view/3901234567",
+    "postedAt": "2026-08-30"
+  },
+  {
+    "jobId": "3907654321",
+    "positionName": "Desenvolvedor Fullstack Python",
+    "company": "Globex",
+    "jobLocation": "Remote - LATAM",
+    "descriptionText": "Atuar com Python, Django e Docker no time de plataforma. Necessario conhecimento de bancos relacionais e testes automatizados.",
+    "link": "https://www.linkedin.com/jobs/view/3907654321"
+  }
+]

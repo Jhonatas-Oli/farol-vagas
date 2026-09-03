@@ -1,0 +1,81 @@
+name: Farol de Vagas
+
+on:
+  schedule:
+    # A cada 2 horas (12 execuções/dia). Números medidos em produção:
+    #  - Apify: ~US$ 0,0025/run com results_wanted=25, x2 keywords x12/dia
+    #    x30 dias = ~US$ 1,80/mês, dentro dos US$ 5,00 de crédito gratuito.
+    #  - Actions: ~2,6 min/execução = ~940 min/mês, dentro dos 2.000 min
+    #    gratuitos de repositório PRIVADO.
+    # O GitHub usa SEMPRE UTC no cron.
+    - cron: "0 */2 * * *"
+  # Permite disparar manualmente pela aba Actions (use isto no primeiro teste).
+  workflow_dispatch:
+
+# Necessário para o passo de commit do dedup/seen_jobs.json.
+permissions:
+  contents: write
+
+# Evita que duas execuções se atropelem e briguem pelo commit do histórico.
+# Com execução a cada 2h, sobreposição dobraria o consumo de minutos.
+concurrency:
+  group: farol-vagas
+  cancel-in-progress: false
+
+jobs:
+  buscar-vagas:
+    runs-on: ubuntu-latest
+    # Rede de segurança do orçamento: sem isto, um run travado (Apify lenta,
+    # scraping preso) queimaria até 6 HORAS dos 2.000 minutos mensais.
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Instalar o uv
+        # Bem mais rápido que pip para instalar as dependências, e é o mesmo
+        # gerenciador usado localmente.
+        uses: astral-sh/setup-uv@v10.0.1
+        with:
+          enable-cache: true
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7.0.0
+        with:
+          # Mesmo arquivo que governa o ambiente local — nunca divergem.
+          python-version-file: ".python-version"
+
+      - name: Instalar dependências
+        # Sem requirements-dev.txt de propósito: pytest e responses não são
+        # usados pelo pipeline, e instalá-los a cada 2 horas só gasta minuto.
+        # Os testes rodam no workflow testes.yml, a cada push.
+        run: uv pip install --system -r requirements.txt -r requirements-jobspy.txt
+
+      - name: Executar o pipeline
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
+
+      - name: Commitar o histórico de vagas já enviadas
+        # Roda mesmo se a execução acima falhar no meio: as vagas que já
+        # foram notificadas precisam ficar registradas de qualquer jeito.
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Sem mudança no arquivo, não cria commit vazio.
+          if git diff --quiet dedup/seen_jobs.json; then
+            echo "Nenhuma vaga nova no histórico — sem commit."
+          else
+            git add dedup/seen_jobs.json
+            git commit -m "chore: atualiza histórico de vagas notificadas [skip ci]"
+            # Rebase antes do push: com execução a cada 2h, outro run pode
+            # ter commitado nesse meio-tempo.
+            git pull --rebase --autostash
+            git push
+          fi

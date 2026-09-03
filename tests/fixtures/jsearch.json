@@ -1,0 +1,30 @@
+{
+  "status": "OK",
+  "request_id": "abc-123",
+  "data": {
+    "jobs": [
+      {
+        "job_id": "js-0001",
+        "job_title": "Desenvolvedor Backend Python",
+        "employer_name": "Initech",
+        "job_city": "Rio de Janeiro",
+        "job_country": "BR",
+        "job_is_remote": true,
+        "job_description": "Manutencao e evolucao de servicos em Python e Django. Voce vai cuidar de APIs e da performance das consultas ao banco.",
+        "job_apply_link": "https://initech.example.com/jobs/1",
+        "job_publisher": "LinkedIn"
+      },
+      {
+        "job_id": "js-0002",
+        "job_title": "Desenvolvedor Backend Sênior",
+        "employer_name": "Umbrella Corp",
+        "job_city": null,
+        "job_country": null,
+        "job_is_remote": false,
+        "job_description": "Vaga para atuar com Python e filas assincronas no time de pagamentos. Necessario experiencia com testes.",
+        "job_apply_link": "https://umbrella.example.com/jobs/2"
+      }
+    ],
+    "cursor": null
+  }
+}

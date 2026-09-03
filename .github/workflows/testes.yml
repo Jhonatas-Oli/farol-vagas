@@ -1,0 +1,43 @@
+name: Testes
+
+# Separado do cron de propósito: a suíte protege mudanças de código, e código
+# só muda em push/PR. Rodá-la junto do cron custaria instalar pytest e rodar
+# os testes 12 vezes por dia, gastando minutos do plano gratuito à toa.
+on:
+  push:
+    branches: ["**"]
+    # Um commit só do histórico de vagas não muda código — não precisa de CI.
+    paths-ignore:
+      - "dedup/seen_jobs.json"
+      - "**.md"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Instalar o uv
+        uses: astral-sh/setup-uv@v10.0.1
+        with:
+          enable-cache: true
+
+      - name: Configurar Python
+        uses: actions/setup-python@v7.0.0
+        with:
+          python-version-file: ".python-version"
+
+      - name: Instalar dependências
+        run: uv pip install --system -r requirements-dev.txt -r requirements-jobspy.txt
+
+      - name: Rodar a suíte
+        # Roda offline e sem nenhuma credencial — nenhum secret é necessário.
+        run: pytest -q
