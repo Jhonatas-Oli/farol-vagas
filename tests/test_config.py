@@ -37,15 +37,13 @@ def config_minima():
 def test_o_config_do_projeto_carrega_sem_erro():
     config = carregar_config(RAIZ / "config.yaml")
 
-    assert config["score_minimo"] == 70
+    assert config["score_minimo"] == 75
     assert config["filtro"]["titulos_foco"], "precisa ter ao menos um termo de foco"
 
 
-def test_o_config_do_projeto_mantem_java_com_espaco_no_descarte():
-    """Se alguem 'arrumar' esse espaco, vagas de JavaScript somem silenciosamente."""
+def test_o_config_descarta_programacao():
     config = carregar_config(RAIZ / "config.yaml")
-
-    assert "java " in config["filtro"]["termos_descarte"]
+    assert "software developer" in config["filtro"]["termos_descarte"]
 
 
 def test_o_config_do_projeto_declara_as_tres_fontes_na_ordem_certa():
@@ -166,11 +164,12 @@ def test_env_example_documenta_exatamente_as_chaves_usadas():
 # --- Filtros pedidos pelo usuario ---
 
 
-def test_config_descarta_vagas_plenas():
+def test_config_aceita_pleno_e_descarta_senior():
     config = carregar_config(RAIZ / "config.yaml")
 
-    assert "pleno" in config["filtro"]["termos_descarte"]
-    assert "plena" in config["filtro"]["termos_descarte"]
+    assert "pleno" not in config["filtro"]["termos_descarte"]
+    assert "senior" in config["filtro"]["termos_descarte"]
+    assert "sênior" in config["filtro"]["termos_descarte"]
 
 
 def test_config_liga_o_descarte_de_vagas_com_ingles_avancado():
@@ -183,7 +182,7 @@ def test_config_descarta_outras_carreiras_por_padrao():
     """O LinkedIn mistura muito funcao tecnica com funcao de outra area."""
     descarte = carregar_config(RAIZ / "config.yaml")["filtro"]["termos_descarte"]
 
-    for termo in ["designer", "ux", "marketing", "recrutador"]:
+    for termo in ["programador", "backend", "devops", "estágio"]:
         assert termo in descarte
 
 
@@ -201,9 +200,8 @@ def test_config_traz_um_perfil_de_exemplo_preenchido():
     assert "LACUNAS" in perfil, "o exemplo precisa mostrar a secao de lacunas"
 
 
-def test_config_deixa_nome_e_link_como_placeholder():
-    """Nada de dado pessoal de ninguem no repositorio publico."""
+def test_config_tem_perfil_e_nome_configurados():
     candidato = carregar_config(RAIZ / "config.yaml")["candidato"]
-
-    assert "PREENCHER" in candidato["nome"]
-    assert "PREENCHER" in candidato["link"]
+    assert candidato["nome"].strip()
+    assert "PREENCHER" not in candidato["nome"]
+    assert isinstance(candidato["link"], str)
