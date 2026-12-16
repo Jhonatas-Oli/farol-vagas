@@ -154,7 +154,7 @@ filtro:
   max_chars_descricao: 1500
   max_vagas: 10
 
-score_minimo: 70
+score_minimo: 75
 
 descartar_ingles_avancado: true
 
