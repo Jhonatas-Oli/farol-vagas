@@ -1,106 +1,160 @@
 candidato:
   nome: Tadeu Augusto de Souza
   link: ''
-  perfil: 'Profissional com mais de 10 anos de trajetória em varejo digital e e-commerce. Objetivo: Analista
-    de Marketplace, E-commerce e Operações Digitais, prioritariamente nível pleno.
+  perfil: |
+    Profissional com mais de 10 anos de experiência
+    em varejo digital, marketplace e e-commerce.
 
-    Experiência: Grupo Casas Bahia (Analista de Marketplace Pleno), Social Digital Commerce, Brasil Intercommex/Inpower
-    e GFG/Dafiti (marketplace, operações, backoffice SAC e televendas).
+    Experiência profissional:
+    - Grupo Casas Bahia: Analista de Marketplace Pleno.
+    - Social Digital Commerce: Analista de Marketplace.
+    - Brasil Intercommex Inpower: Analista de Marketplace.
+    - Dafiti Group: Analista de Marketplace.
+    - Dafiti Group: Analista de Operações Marketplace.
+    - Experiência em Backoffice SAC e Televendas.
 
-    Competências comprovadas: operações de marketplace e e-commerce, análise de vendas e KPIs, backoffice
-    SAC, atendimento, televendas, gestão de marketing e Excel básico. Formação: Tecnólogo em Gestão de
-    Marketing. Cursos de gestão de marketplaces e análise de vendas por KPIs.
+    Formação:
+    - Tecnólogo em Gestão de Marketing.
+    - Gestão de Marketplaces pela Com School.
+    - Análise de Vendas e KPIs pelo SENAC.
+    - Marketing de Serviços.
+    - Excel básico.
 
-    LACUNAS: Excel avançado, SQL, Power BI, programação, gestão de equipes e inglês fluente não estão
-    comprovados. Não inventar competências, resultados ou experiências. Vagas de desenvolvimento de software,
-    infraestrutura e TI não são compatíveis, mesmo quando mencionam e-commerce. Priorizar funções comerciais
-    e operacionais de marketplace e comércio eletrônico. Localização: São Paulo, Brasil.'
+    Competências:
+    - Operações de marketplace.
+    - Operações de e-commerce.
+    - Análise de vendas.
+    - Indicadores de performance e KPIs.
+    - Operações digitais.
+    - Atendimento ao cliente.
+    - Backoffice SAC.
+    - Televendas.
+    - Varejo digital.
+
+    Objetivo profissional:
+    - Analista de Marketplace.
+    - Analista de E-commerce.
+    - Analista de Operações Digitais.
+    - Analista de Operações Marketplace.
+    - Analista Comercial de E-commerce.
+    - Analista de Performance de Marketplace.
+
+    Senioridade prioritária: Pleno.
+    Localização: São Paulo e Grande São Paulo.
+    Modalidade: presencial, híbrido ou remoto.
+
+    LACUNAS:
+    - Excel avançado não comprovado.
+    - Power BI não comprovado.
+    - SQL não comprovado.
+    - Inglês fluente não comprovado.
+    - Programação não faz parte do perfil.
+
+    REGRAS OBRIGATÓRIAS:
+    - Não inventar experiências ou competências.
+    - Avaliar somente com base neste perfil.
+    - Priorizar vagas de marketplace e e-commerce.
+    - Não aprovar vagas de desenvolvimento de software.
+    - Não aprovar vagas de programação ou infraestrutura.
+    - Não confundir experiência em e-commerce com TI.
+    - Gerar cartas de apresentação profissionais e naturais.
+    - Não utilizar travessões nas cartas.
+    - Não prometer competências não comprovadas.
+
 busca:
   keywords:
-  - Analista de Marketplace
-  - Analista de E-commerce
-  - Analista de Operações Digitais
-  location: São Paulo, Brazil
+    - "Analista de Marketplace"
+    - "Analista de E-commerce"
+    - "Analista de Operações Digitais"
+    - "Analista de Ecommerce"
+  location: "São Paulo, Brazil"
   limite_por_fonte: 25
+
 fontes:
   ordem:
-  - apify
-  - jsearch
-  - jobspy
+    - apify
+    - jsearch
+    - jobspy
+
   apify:
-    actor_id: shahidirfan~Fast-LinkedIn-job-Scraper
+    actor_id: "shahidirfan~Fast-LinkedIn-job-Scraper"
     input_map:
-      keywords: keyword
-      location: location
-      limite: results_wanted
+      keywords: "keyword"
+      location: "location"
+      limite: "results_wanted"
     input_extra:
-      posted_date: 7d
+      posted_date: "7d"
       collectDetails: true
+
   jsearch:
-    date_posted: week
+    date_posted: "week"
     num_pages: 1
+
   jobspy:
     sites:
-    - linkedin
-    - indeed
+      - linkedin
+      - indeed
     hours_old: 168
-    pais: brazil
+    pais: "brazil"
+
 filtro:
   titulos_foco:
-  - marketplace
-  - e-commerce
-  - ecommerce
-  - e commerce
-  - comércio eletrônico
-  - operações digitais
-  - vendas digitais
+    - "marketplace"
+    - "e-commerce"
+    - "ecommerce"
+    - "e commerce"
+    - "operações digitais"
+    - "operacoes digitais"
+    - "vendas online"
+    - "comércio eletrônico"
+    - "comercio eletronico"
+
   termos_descarte:
-  - estágio
-  - estagiário
-  - estagiária
-  - trainee
-  - gerente
-  - diretor
-  - diretora
-  - coordenador
-  - coordenadora
-  - head of
-  - desenvolvedor
-  - desenvolvedora
-  - developer
-  - programador
-  - programadora
-  - engenheiro de software
-  - software engineer
-  - backend
-  - back-end
-  - frontend
-  - front-end
-  - fullstack
-  - full stack
-  - full-stack
-  - devops
-  - arquiteto de software
-  - infraestrutura
-  - python
-  - tech lead
+    - "desenvolvedor"
+    - "developer"
+    - "programador"
+    - "engenheiro de software"
+    - "software engineer"
+    - "backend"
+    - "back-end"
+    - "frontend"
+    - "front-end"
+    - "fullstack"
+    - "full stack"
+    - "full-stack"
+    - "devops"
+    - "estágio"
+    - "estagiário"
+    - "trainee"
+    - "gerente"
+    - "diretor"
+    - "coordenador"
+
   descartar_vagas_em_ingles: true
   max_chars_descricao: 1500
   max_vagas: 10
+
 score_minimo: 70
+
 descartar_ingles_avancado: true
+
 llm:
   ordem:
-  - groq
-  - gemini
+    - groq
+    - gemini
+
   groq:
-    modelo: openai/gpt-oss-120b
+    modelo: "openai/gpt-oss-120b"
+
   gemini:
-    modelo: gemini-2.5-flash
+    modelo: "gemini-2.5-flash"
+
   temperatura: 0.3
+
 dedup:
-  arquivo: dedup/seen_jobs.json
+  arquivo: "dedup/seen_jobs.json"
   limite_historico: 2000
+
 http:
   timeout: 30
   tentativas: 2
