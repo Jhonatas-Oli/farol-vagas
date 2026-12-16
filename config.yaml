@@ -39,6 +39,10 @@ candidato:
     - Analista Comercial de E-commerce.
     - Analista de Performance de Marketplace.
 
+    - Business Development (desenvolvimento de negócios).
+    - Hunting (prospecção comercial e de sellers).
+    - Farming (gestão e expansão de carteira de clientes e sellers).
+
     Senioridade prioritária: Pleno.
     Localização: São Paulo e Grande São Paulo.
     Modalidade: presencial, híbrido ou remoto.
@@ -53,7 +57,8 @@ candidato:
     REGRAS OBRIGATÓRIAS:
     - Não inventar experiências ou competências.
     - Avaliar somente com base neste perfil.
-    - Priorizar vagas de marketplace e e-commerce.
+    - Priorizar vagas de marketplace, e-commerce, operações digitais, Business Development, Hunting e Farming.
+    - Considerar vagas comerciais compatíveis com a experiência comprovada, sem presumir experiência em prospecção ou gestão de carteira.
     - Não aprovar vagas de desenvolvimento de software.
     - Não aprovar vagas de programação ou infraestrutura.
     - Não confundir experiência em e-commerce com TI.
@@ -67,6 +72,10 @@ busca:
     - "Analista de E-commerce"
     - "Analista de Operações Digitais"
     - "Analista de Ecommerce"
+    - "Business Development"
+    - "Hunting"
+    - "Farming"
+    - "Desenvolvimento de Negócios"
   location: "São Paulo, Brazil"
   limite_por_fonte: 25
 
@@ -109,9 +118,19 @@ filtro:
     - "comércio eletrônico"
     - "comercio eletronico"
 
+    - "business development"
+    - "desenvolvimento de negócios"
+    - "desenvolvimento de negocios"
+    - "hunting"
+    - "hunter"
+    - "farming"
+    - "farmer"
+
   termos_descarte:
     - "desenvolvedor"
-    - "developer"
+    - "software developer"
+    - "web developer"
+    - "python developer"
     - "programador"
     - "engenheiro de software"
     - "software engineer"
