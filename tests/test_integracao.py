@@ -78,6 +78,9 @@ def ambiente(tmp_path, monkeypatch):
         "perfil": "- Funcao: Pessoa Desenvolvedora Backend\n- Stacks: Python, Django",
     }
     config["busca"]["keywords"] = ["Desenvolvedor Backend"]
+    # Os fixtures técnicos são sintéticos; isolamos seus filtros do perfil real.
+    config["filtro"]["titulos_foco"] = ["backend"]
+    config["filtro"]["termos_descarte"] = ["fullstack"]
     config["dedup"]["arquivo"] = str(tmp_path / "seen.json")
 
     caminho = tmp_path / "config.yaml"
