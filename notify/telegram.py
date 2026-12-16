@@ -1,5 +1,6 @@
 """Envio de vagas aprovadas no Telegram."""
 import logging
+from urllib.parse import quote
 from core.http import requisitar
 from modelos import VagaAvaliada
 
@@ -78,12 +79,15 @@ class NotificadorTelegram:
         return mensagem[:corte] + "..." + rodape
 
     def enviar_vaga(self, vaga: VagaAvaliada) -> bool:
-        return self._enviar(self.montar_mensagem(vaga))
+        texto = f"Vaga: {vaga.title}\nEmpresa: {vaga.company}\nLocal: {vaga.location}\nAderência: {vaga.score}/100\nCandidatura: {vaga.url}"
+        botoes = {"inline_keyboard": [[{"text": "Abrir e aplicar", "url": vaga.url}],
+                    [{"text": "Compartilhar no WhatsApp", "url": "https://wa.me/?text=" + quote(texto, safe="")}]]}
+        return self._enviar(self.montar_mensagem(vaga), reply_markup=botoes)
 
     def enviar_erro(self, texto: str) -> bool:
         return self._enviar(f"🚨 *Farol de Vagas: falha na execução*\n\n{texto}")
 
-    def _enviar(self, texto: str, com_markdown: bool = True) -> bool:
+    def _enviar(self, texto: str, com_markdown: bool = True, reply_markup: dict | None = None) -> bool:
         if self.dry_run:
             log.info("[dry-run] Mensagem que seria enviada:\n%s", texto)
             return True
@@ -95,6 +99,8 @@ class NotificadorTelegram:
             "text": texto,
             "disable_web_page_preview": True,
         }
+        if reply_markup:
+            corpo["reply_markup"] = reply_markup
         if com_markdown:
             corpo["parse_mode"] = "Markdown"
         try:
@@ -110,6 +116,8 @@ class NotificadorTelegram:
         except Exception as erro:
             if com_markdown and "parse entities" in str(erro):
                 log.warning("Telegram recusou o Markdown; reenviando em texto puro")
-                return self._enviar(texto, com_markdown=False)
+                return self._enviar(texto, com_markdown=False, reply_markup=reply_markup)
+            if reply_markup and "button" in str(erro).lower():
+                return self._enviar(texto, com_markdown=com_markdown)
             log.error("Falha ao enviar mensagem no Telegram: %s", erro)
             return False
