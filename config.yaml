@@ -1,214 +1,107 @@
-﻿# ============================================================================
-# Farol de Vagas — configuração
-#
-# Tudo que define o comportamento está aqui. Você NÃO precisa editar código
-# Python para adaptar o projeto à sua carreira.
-#
-# Segredos NÃO ficam neste arquivo: vêm de variáveis de ambiente (.env
-# localmente, GitHub Secrets no CI). Veja o .env.example.
-# ============================================================================
-
 candidato:
-  # PREENCHA: assinam a carta de apresentação gerada pela IA.
-  nome: "[PREENCHER: seu nome completo]"
-  link: "[PREENCHER: URL do seu LinkedIn ou portfólio]"
+  nome: Tadeu Augusto de Souza
+  link: ''
+  perfil: 'Profissional com mais de 10 anos de trajetória em varejo digital e e-commerce. Objetivo: Analista
+    de Marketplace, E-commerce e Operações Digitais, prioritariamente nível pleno.
 
-  # ==========================================================================
-  # PREENCHA: este bloco é o coração da qualidade do score.
-  #
-  # É ele que a IA usa para julgar cada vaga. Quanto mais concreto, melhor —
-  # descreva o que você REALMENTE faz, não o que gostaria de fazer.
-  #
-  # A seção LACUNAS é a mais importante e a mais esquecida: liste o que
-  # aparece muito em vagas da sua área mas você NÃO domina. Sem ela a IA
-  # infla o score e escreve cartas prometendo o que você não sabe fazer.
-  #
-  # O exemplo abaixo é de uma pessoa desenvolvedora backend Python. Troque
-  # inteiro pelo seu perfil — front-end, dados, mobile, design, produto,
-  # infra, o que for. Nada no código assume uma stack específica.
-  # ==========================================================================
-  perfil: |
-    - Função: Pessoa Desenvolvedora Backend
-    - Senioridade: Sênior
-    - Stacks principais: Python, Django, FastAPI, PostgreSQL, Docker
-    - Especialidades: modelagem de dados, APIs REST, otimização de consultas
-      lentas, filas assíncronas com Celery, observabilidade em produção.
-    - Experiência de destaque: atuei em um e-commerce de alto volume,
-      reduzindo o tempo de resposta do checkout; migrei um monolito para
-      serviços sem downtime.
-    - Modelo de trabalho preferido: CLT ou PJ, remoto.
-    - Idioma: português nativo; inglês para leitura técnica.
-    - Localização: Brasil.
+    Experiência: Grupo Casas Bahia (Analista de Marketplace Pleno), Social Digital Commerce, Brasil Intercommex/Inpower
+    e GFG/Dafiti (marketplace, operações, backoffice SAC e televendas).
 
-    LACUNAS (a IA deve tratar como requisito faltante, nunca presumir que eu
-    tenho):
-    - Kubernetes e Terraform não estão confirmados na minha experiência — se
-      a vaga exigir, tratar como requisito potencialmente faltante.
-    - Inglês avançado falado é um ponto a validar; se a vaga exigir inglês
-      fluente obrigatório, sinalizar em requisitos_faltantes.
+    Competências comprovadas: operações de marketplace e e-commerce, análise de vendas e KPIs, backoffice
+    SAC, atendimento, televendas, gestão de marketing e Excel básico. Formação: Tecnólogo em Gestão de
+    Marketing. Cursos de gestão de marketplaces e análise de vendas por KPIs.
 
+    LACUNAS: Excel avançado, SQL, Power BI, programação, gestão de equipes e inglês fluente não estão
+    comprovados. Não inventar competências, resultados ou experiências. Vagas de desenvolvimento de software,
+    infraestrutura e TI não são compatíveis, mesmo quando mencionam e-commerce. Priorizar funções comerciais
+    e operacionais de marketplace e comércio eletrônico. Localização: São Paulo, Brasil.'
 busca:
-  # Cada keyword vira uma rodada de busca; os resultados são unificados.
-  #
-  # DICA medida na prática: keyword em português traz muito mais vaga
-  # brasileira. Buscar em inglês faz o LinkedIn devolver vagas do mundo
-  # inteiro, que o filtro de idioma descarta depois — trabalho desperdiçado.
   keywords:
-    - "Desenvolvedor Backend"
-    - "Desenvolvedor Python"
-
-  location: "Brazil"
-
-  # Quantas vagas pedir por rodada, antes de qualquer filtro.
-  # O tempo da busca é linear neste número (25 -> ~47s, 50 -> ~101s) e a
-  # Apify cobra por resultado. Com execução frequente + deduplicação, 25
-  # costuma sobrar.
+  - Analista de Marketplace
+  - Analista de E-commerce
+  - Analista de Operações Digitais
+  location: São Paulo, Brazil
   limite_por_fonte: 25
-
 fontes:
-  # Ordem do fallback em cascata: só desce para a próxima quando a atual
-  # falha ou estoura cota. Reordene à vontade; remova o que não quiser usar.
   ordem:
-    - apify
-    - jsearch
-    - jobspy
-
+  - apify
+  - jsearch
+  - jobspy
   apify:
-    # ATENÇÃO: actors da Apify mudam de dono, de nome e de preço. Confirme
-    # que o escolhido tem `pricingModel: FREE` antes do primeiro run — um
-    # actor pago responde 403 "actor-is-not-rented".
-    # Procure outros em: https://apify.com/store?search=jobs
-    actor_id: "shahidirfan~Fast-LinkedIn-job-Scraper"
-
-    # Cada actor nomeia os campos de ENTRADA do seu jeito. Este mapa traduz
-    # os 3 parâmetros da busca para os nomes que o actor escolhido espera
-    # (alguns usam "title"/"rows", outros "keyword"/"results_wanted").
+    actor_id: shahidirfan~Fast-LinkedIn-job-Scraper
     input_map:
-      keywords: "keyword"
-      location: "location"
-      limite: "results_wanted"
-
-    # Filtros extras específicos do actor.
-    # Neste: posted_date aceita anytime | 24h | 7d | 30d
+      keywords: keyword
+      location: location
+      limite: results_wanted
     input_extra:
-      posted_date: "7d"
+      posted_date: 7d
       collectDetails: true
-
   jsearch:
-    date_posted: "week"   # all | today | 3days | week | month
-    num_pages: 1          # cada página consome 1 requisição da cota gratuita
-
+    date_posted: week
+    num_pages: 1
   jobspy:
-    sites: ["linkedin", "indeed"]
+    sites:
+    - linkedin
+    - indeed
     hours_old: 168
-    pais: "brazil"
-
+    pais: brazil
 filtro:
-  # Mantém a vaga se o título contiver PELO MENOS UM destes termos.
-  # Troque pelos termos da SUA área.
   titulos_foco:
-    - "backend"
-    - "back-end"
-    - "back end"
-    - "python"
-    - "django"
-    - "fullstack"
-    - "full-stack"
-    - "full stack"
-    - "desenvolvedor"
-    - "engenheiro de software"
-
-  # Descarta a vaga se o título contiver QUALQUER um destes termos.
-  # O descarte tem precedência sobre o foco.
-  #
-  # Note o `"java "` COM ESPAÇO no fim: é o que impede descartar vagas de
-  # "JavaScript". O filtro também trata a palavra no fim do título.
+  - marketplace
+  - e-commerce
+  - ecommerce
+  - e commerce
+  - comércio eletrônico
+  - operações digitais
+  - vendas digitais
   termos_descarte:
-    # senioridade abaixo do alvo
-    - "junior"
-    - "júnior"
-    - "estágio"
-    - "estagiário"
-    - "trainee"
-    - "pleno"
-    - "plena"
-    # gestão
-    - "lead"
-    - "tech lead"
-    - "manager"
-    - "gerente"
-    - "coordenador"
-    - "director"
-    - "diretor"
-    # outras carreiras
-    - "designer"
-    - "ux"
-    - "qa"
-    - "tester"
-    - "recrutador"
-    - "marketing"
-    - "social media"
-    - "suporte"
-    # stacks fora do alvo (ajuste conforme a sua)
-    - "java "
-    - "c#"
-    - ".net"
-    - "php"
-    - "ruby"
-    - "golang"
-    - "ios"
-    - "android"
-    - "flutter"
-    - "mobile"
-
-  # Vaga escrita inteiramente em inglês é, na prática, vaga internacional —
-  # mesmo sem dizer que exige outro idioma. A detecção é em Python puro,
-  # ANTES da LLM, então também economiza cota. Descrição em português (ou
-  # bilíngue com português relevante) passa normalmente.
-  # Deixe `false` se você QUER vagas internacionais.
+  - estágio
+  - estagiário
+  - estagiária
+  - trainee
+  - gerente
+  - diretor
+  - diretora
+  - coordenador
+  - coordenadora
+  - head of
+  - desenvolvedor
+  - desenvolvedora
+  - developer
+  - programador
+  - programadora
+  - engenheiro de software
+  - software engineer
+  - backend
+  - back-end
+  - frontend
+  - front-end
+  - fullstack
+  - full stack
+  - full-stack
+  - devops
+  - arquiteto de software
+  - infraestrutura
+  - python
+  - tech lead
   descartar_vagas_em_ingles: true
-
-  # Corta a descrição antes de mandar para a LLM (economia de tokens).
   max_chars_descricao: 1500
-
-  # Teto de vagas avaliadas por execução — protege a cota gratuita da LLM.
   max_vagas: 10
-
-# Só vagas com score igual ou acima disto geram carta e notificação.
-# Comece em 70 e ajuste conforme o que chegar no seu Telegram.
 score_minimo: 70
-
-# Descarta vagas que exigem inglês avançado FALADO (C1/C2, reuniões e daily
-# em inglês) como requisito obrigatório. Quem decide é a LLM, lendo a
-# descrição — inglês só para leitura técnica, ou listado como diferencial,
-# NÃO derruba a vaga. Deixe `false` se você fala inglês fluente.
 descartar_ingles_avancado: true
-
 llm:
-  # Fallback de provedor: tenta na ordem, cai para o próximo se estourar cota.
   ordem:
-    - groq
-    - gemini
-
+  - groq
+  - gemini
   groq:
-    # ATENÇÃO: a Groq descontinua modelos sem aviso. Se vier
-    # "404 model_not_found", veja os modelos disponíveis para a SUA chave:
-    #   curl -s https://api.groq.com/openai/v1/models \
-    #     -H "Authorization: Bearer $GROQ_API_KEY" | grep '"id"'
-    modelo: "openai/gpt-oss-120b"
-
+    modelo: openai/gpt-oss-120b
   gemini:
-    modelo: "gemini-2.5-flash"
-
-  # Baixa = respostas mais consistentes entre execuções.
+    modelo: gemini-2.5-flash
   temperatura: 0.3
-
 dedup:
-  arquivo: "dedup/seen_jobs.json"
-  # Teto de ids guardados, para o arquivo não crescer para sempre.
+  arquivo: dedup/seen_jobs.json
   limite_historico: 2000
-
 http:
   timeout: 30
-  tentativas: 2   # 2 = 1 chamada + 1 retry
-  backoff: 2.0    # segundos da 1ª espera; dobra a cada tentativa
+  tentativas: 2
+  backoff: 2.0
