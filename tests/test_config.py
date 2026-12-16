@@ -37,7 +37,7 @@ def config_minima():
 def test_o_config_do_projeto_carrega_sem_erro():
     config = carregar_config(RAIZ / "config.yaml")
 
-    assert config["score_minimo"] == 75
+    assert config["score_minimo"] == 70
     assert config["filtro"]["titulos_foco"], "precisa ter ao menos um termo de foco"
 
 
