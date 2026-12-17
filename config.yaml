@@ -84,6 +84,7 @@ fontes:
   ordem:
     - apify
     - jsearch
+    - gupy
     - jobspy
 
   apify:
@@ -104,6 +105,7 @@ fontes:
     sites:
       - linkedin
       - indeed
+      - glassdoor
     hours_old: 168
     pais: "brazil"
 
