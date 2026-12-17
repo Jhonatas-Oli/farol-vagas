@@ -1,8 +1,6 @@
 """Orquestrador das fontes de vagas — a cascata de fallback.
 
-Percorre as fontes na ordem configurada e usa a primeira que responder.
-Só desce para a próxima quando a atual falha, estoura cota ou está
-indisponível. Não conhece nenhum detalhe de Apify/JSearch/jobspy: fala
+Percorre todas as fontes disponíveis na ordem configurada e reúne os resultados. Não conhece nenhum detalhe de Apify/JSearch/jobspy: fala
 apenas com a interface `FonteDeVagas`.
 """
 import logging
@@ -57,9 +55,10 @@ class OrquestradorDeFontes:
             if resultado is None:
                 continue
 
-            vagas, nome_da_fonte = resultado
-            if nome_da_fonte not in fontes_usadas:
-                fontes_usadas.append(nome_da_fonte)
+            vagas, nomes_das_fontes = resultado
+            for nome_da_fonte in nomes_das_fontes:
+                if nome_da_fonte not in fontes_usadas:
+                    fontes_usadas.append(nome_da_fonte)
 
             for vaga in vagas:
                 # Duas keywords podem trazer a mesma vaga: fica só a primeira.
@@ -79,8 +78,10 @@ class OrquestradorDeFontes:
 
     def _buscar_uma_keyword(
         self, keyword: str, location: str, limite: int, problemas: list[str]
-    ) -> tuple[list[Vaga], str] | None:
+    ) -> tuple[list[Vaga], list[str]] | None:
         """Tenta as fontes em ordem para uma keyword. None = todas falharam."""
+        coletadas = []
+        usadas = []
         for fonte in self.fontes:
             if fonte.nome in self._esgotadas:
                 log.info("Fonte '%s' já esgotou a cota nesta execução — pulando", fonte.nome)
@@ -103,7 +104,8 @@ class OrquestradorDeFontes:
 
                 log.info("Fonte '%s' respondeu com %d vagas para '%s'",
                          fonte.nome, len(vagas), keyword)
-                return vagas, fonte.nome
+                coletadas.extend(vagas)
+                usadas.append(fonte.nome)
 
             except CotaEsgotada as erro:
                 log.warning("Fonte '%s' sem cota (%s) — caindo para a próxima", fonte.nome, erro)
@@ -116,5 +118,7 @@ class OrquestradorDeFontes:
                 log.warning("Fonte '%s' falhou (%s) — caindo para a próxima", fonte.nome, erro)
                 problemas.append(f"{fonte.nome}: {erro}")
 
+        if usadas:
+            return coletadas, usadas
         log.error("Nenhuma fonte respondeu para a keyword '%s'", keyword)
         return None
