@@ -141,14 +141,14 @@ def rodar_pipeline(*, config: dict, buscar, avaliador, notificador) -> dict:
     estatisticas["fontes"] = fontes_usadas
 
     # Etapa 2 — filtro de título e corte da descrição (Python puro, sem IA).
-    vagas = aplicar_filtros(vagas, config["filtro"])
+    vagas = aplicar_filtros(vagas, {**config["filtro"], "max_vagas": len(vagas)})
     estatisticas["filtradas"] = len(vagas)
 
     # Etapa 3 — deduplicação. Vem antes da LLM porque reavaliar todo dia as
     # mesmas vagas queimaria a cota gratuita à toa.
     caminho_dedup = config["dedup"]["arquivo"]
     vistos = carregar_vistos(caminho_dedup)
-    vagas = filtrar_nao_vistos(vagas, vistos)
+    vagas = filtrar_nao_vistos(vagas, vistos)[:config["filtro"]["max_vagas"]]
     estatisticas["novas"] = len(vagas)
 
     if not vagas:
