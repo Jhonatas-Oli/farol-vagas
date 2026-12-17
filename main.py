@@ -30,6 +30,7 @@ from modelos import VagaAvaliada
 from notify.telegram import NotificadorTelegram
 from sources.apify_source import FonteApify
 from sources.jobspy_source import FonteJobspy
+from sources.gupy_source import FonteGupy
 from sources.jsearch_source import FonteJSearch
 from sources.orquestrador import OrquestradorDeFontes, TodasFontesFalharam
 
@@ -63,6 +64,7 @@ def montar_fontes(config: dict, segredos: dict) -> list:
             num_pages=opcoes.get("num_pages", 1),
             **opcoes_http,
         ),
+        "gupy": lambda opcoes: FonteGupy(),
         "jobspy": lambda opcoes: FonteJobspy(
             sites=opcoes.get("sites", ["linkedin", "indeed"]),
             hours_old=opcoes.get("hours_old", 72),
